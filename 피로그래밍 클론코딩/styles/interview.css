@@ -1,0 +1,45 @@
+#interview_list {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 16px; padding-bottom: 50px;
+}
+
+.interview_card {
+    position: relative;
+    display: flex; flex-direction: column; gap: 16px;
+    background-color: #333; border-radius: 10px;
+    padding: 16px; cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.interview_card .profile {display: flex; align-items: center; gap: 16px;}
+.interview_card .profile_img {
+    width: 70px; height: 70px;
+    border-radius: 50%; overflow: hidden;
+    flex-shrink: 0;
+}
+.interview_card .profile_img img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.2s ease;
+}
+
+.interview_card .profile_info {
+    display: flex; flex-direction: column;
+    align-items: flex-start; gap: 10px;
+}
+.interview_card .profile_info h2 {font-size: 18px;}
+.interview_card .profile_info span {font-size: 14px; padding: 7px 8px; border-radius: 5px;}
+.interview_card .profile_info .major {background-color: #2188b6;}
+.interview_card .profile_info .non_major {background-color: #c54422;}
+
+.interview_card > p {font-size: 16px; line-height: 1.3;}
+
+.interview_card:hover {transform: translateY(-2px);}
+.interview_card:hover .profile_img img {transform: scale(1.1);}
+
+@media screen and (max-width: 1000px) {
+    #interview_list {grid-template-columns: repeat(2, 1fr);}
+}
+
+@media screen and (max-width: 600px) {
+    #interview_list {grid-template-columns: 1fr;}
+}
