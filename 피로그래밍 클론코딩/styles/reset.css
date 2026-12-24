@@ -1,0 +1,24 @@
+@font-face {
+    font-family: "Nexon";
+    src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_20-04@2.1/NEXON Lv1 Gothic OTF.woff")
+        format("woff");
+    font-weight: normal;
+    font-style: normal;
+}
+
+* {box-sizing:border-box;}
+html,body,h1,h2,h3,h4,h5,h6,
+p,div,nav,header,footer,section,img,span,
+a,ul,li {
+    margin: 0; padding: 0;
+    font-family: "Nexon", sans-serif;
+    font-size: 1.0rem; font-weight: normal; font-style: normal;
+    line-height: 1.0;
+}
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+a {color: inherit; text-decoration: none;}
+ul, li {list-style: none;}

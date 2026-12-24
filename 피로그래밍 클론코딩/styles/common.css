@@ -1,0 +1,135 @@
+/* 
+    색상 정리
+    배경 : 검정 #000000
+    강조 : 라임 #0BEC12
+    카드, 푸터 : 회색 #333333
+    텍스트 : 흰색 #FFFFFF
+    푸터 최하단 : 진회색 #292929
+*/
+
+body {
+    background-color: #000;
+    color: #fff;
+}
+
+/* 데스크탑 */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 40px;
+}
+
+/* 헤더 */
+.piro_header {
+    display: flex; justify-content: space-between; align-items: center;
+    height: 90px;
+}
+.piro_nav img {display: none;}
+.piro_nav ul {display: flex; gap: 16px;}
+.piro_nav li {display: flex; padding: 5px;}
+.piro_nav a {font-size: 18px; font-weight: 700;}
+.piro_nav .active {color: #0BEC12;}
+.piro_nav .hamburger {display: none;}
+.piro_nav .hamburger span {display: block; height: 3px; background-color: #fff;}
+.piro_nav .hamburger span:nth-child(1) {width: 50%;}
+.piro_nav .hamburger span:nth-child(2) {width: 100%;}
+.piro_nav .hamburger span:nth-child(3) {width: 75%;}
+
+/* 기수 선택 네비게이션 */
+.generation_nav {
+    display: flex; justify-content: space-between; align-items: center;
+    height: 40px; margin-bottom: 16px; padding: 0;
+}
+.generation_nav .next_generation {width: 60px;}
+.generation_nav .current_generation {font-size: 22px; font-weight: 400;}
+.generation_nav .prev_generation {
+    font-size: 16px; font-weight: 400; line-height: 16px;
+    display: flex; align-items: center; gap: 4px;
+}
+.generation_nav .prev_generation .icon {width: 16px; height: 16px;}
+
+/* 푸터 */
+.piro_footer {background-color: #333;}
+.footer_content {
+    max-width: 1200px; margin: 0 auto; padding: 40px;
+    display: flex; align-items: center;
+}
+.footer_content .footer_info {
+    display: flex; flex-direction: column; gap: 10px;
+    padding-right: 100px;
+}
+.footer_content .footer_info .rules {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 14px; line-height: 20px; padding: 5px 0;
+}
+.footer_content .footer_info .rules img {width: 12px; height: 12px;}
+.footer_content .footer_info .social_links {display: flex; gap: 10px;}
+.footer_content .footer_info .footer_icon {
+    display: flex; justify-content: center; align-items: center;
+    width: 30px; height: 30px;
+    background-color: #000; border-radius: 50%;
+}
+.footer_content .footer_info .footer_icon img {width: 21px; height: 21px;}
+.footer_content .footer_info .email {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 14px;
+}
+.footer_content .footer_nav {flex: 1;}
+.footer_content .footer_nav ul {display: flex; justify-content: center; align-items: center;}
+.footer_content .footer_nav ul li {padding: 0 20px; border-right: 1px solid #606060; font-size: 14px;}
+.footer_content .footer_nav ul li:last-child {border-right: 0;}
+.footer_content .footer_nav ul li a {font-size: 14px; color: #fff;}
+.footer_copyright {background-color: #282828; text-align: center; padding: 16px 0;}
+.footer_copyright p {font-size: 12px; color: #ccc;}
+
+/* 상세보기 아이콘 */
+.detail_indicator {
+    position: absolute; top: 16px; right: 16px;
+    display: flex; flex-direction: column;
+    justify-content: center; gap: 4.5px;
+    width: 20px; height: 20px;
+}
+.detail_indicator span {
+    display: block; width: 100%; height: 2px;
+    background-color: #888; transition: width 0.2s ease;
+}
+.detail_indicator span:last-child {align-self: flex-end;}
+
+/* 호버 애니메이션 */
+.piro_nav ul li, .footer_info .rules, .footer_info .email, .footer_nav ul li {
+    transition: transform 0.2s ease;
+}
+.piro_nav ul li:hover, .footer_info .rules:hover, .footer_info .email:hover, .footer_nav ul li:hover {
+    transform: translateY(-2px);
+}
+.project_card:hover .detail_indicator span:first-child,
+.interview_card:hover .detail_indicator span:first-child {width: 50%;}
+.project_card:hover .detail_indicator span:last-child,
+.interview_card:hover .detail_indicator span:last-child {width: 50%;}
+
+@media screen and (max-width: 1080px) {
+    .footer_content {flex-direction: column; align-items: center;}
+    .footer_content .footer_info {padding-right: 0; padding-bottom: 40px;}
+    .footer_content .footer_nav {flex: none;}
+}
+
+@media screen and (max-width: 800px) {
+    .piro_header {height: 70px; padding: 0;}
+    .piro_header > img {width: 30px; height: 30px;}
+    .piro_header .piro_nav ul {display: none;}
+    .piro_nav .hamburger {
+        display: flex; flex-direction: column;
+        justify-content: space-around;
+        width: 30px; height: 27px;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .container {padding: 0 16px;}
+    .footer_content {padding: 40px 16px;}
+}
+
+@media screen and (max-width: 750px) {
+    .footer_content .footer_nav {display: none;}
+    .footer_content .footer_info {padding-bottom: 0;}
+}
