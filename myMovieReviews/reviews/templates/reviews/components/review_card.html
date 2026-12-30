@@ -1,0 +1,36 @@
+<article class="review_card" style="--index: {{ forloop.counter0 }};">
+    <a href="{% url 'reviews:review_detail' review.pk %}"
+       class="review_card_link">
+
+        <div class="poster_wrap">
+            {% if review.poster_url %}
+                <img
+                    class="poster"
+                    src="{{ review.poster_url }}"
+                    alt="{{ review.title }} 포스터"
+                >
+            {% else %}
+                <div class="poster_placeholder">
+                    포스터 없음
+                </div>
+            {% endif %}
+        </div>
+
+        <div class="card_info">
+            <h2 class="movie_title">{{ review.title }}</h2>
+
+            <div class="card_bottom">
+                <div class="movie_meta">
+                    <span>{{ review.release_year }}</span>
+                    <span>·</span>
+                    <span>{{ review.get_genre_display }}</span>
+                </div>
+
+                <div class="movie_rating">
+                    <span class="star">★</span>
+                    <span>{{ review.rating }}</span>
+                </div>
+            </div>
+        </div>
+    </a>
+</article>

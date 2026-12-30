@@ -1,0 +1,20 @@
+{% extends 'reviews/base.html' %}
+
+{% block title %}{{ director.name }} | moview{% endblock %}
+
+{% block content %}
+<section class="director_detail">
+    <div class="director_heading">
+        <h1 class="page_title">{{ director.name }}</h1>
+        <span>감독의 영화</span>
+    </div>
+
+    <div class="review_grid">
+        {% for review in reviews %}
+            {% include 'reviews/components/review_card.html' %}
+        {% empty %}
+            <p class="empty_message">등록된 영화가 없습니다.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,13 @@
+.director_heading {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 24px;
+}
+
+.director_heading > span {
+    font-size: 16px;
+    font-weight: 300;
+    color: var(--text-tertiary);
+}

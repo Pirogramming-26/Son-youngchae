@@ -1,0 +1,62 @@
+{% extends 'reviews/base.html' %}
+
+{% block title %}{{ review.title }} | moview{% endblock %}
+
+{% block content %}
+<section class="review_detail">
+    <h1 class="page_title">{{ review.title }}</h1>
+
+    <div class="detail_overview">
+        <div class="detail_poster">
+            {% if review.poster_url %}
+                <img
+                    src="{{ review.poster_url }}"
+                    alt="{{ review.title }} 포스터"
+                >
+            {% else %}
+                <div class="poster_placeholder">
+                    포스터 없음
+                </div>
+            {% endif %}
+        </div>
+
+        <div class="detail_info">
+            <div class="detail_meta">
+                <span>{{ review.release_year }}</span>
+                <span>·</span>
+                <span>{{ review.get_genre_display }}</span>
+                <span>·</span>
+                <span>{{ hours }}시간 {{ minutes }}분</span>
+            </div>
+
+            <div class="detail_rating">
+                <span class="star">★</span>
+                <span>{{ review.rating }}</span>
+            </div>
+
+            <dl class="movie_credits">
+                <div class="credit_item">
+                    <dt>감독</dt>
+                    <dd>
+                        <a href="{% url 'reviews:director_detail' review.director.pk %}">
+                            {{ review.director.name }}
+                        </a>
+                    </dd>
+                </div>
+
+                <div class="credit_item">
+                    <dt>주연</dt>
+                    <dd>{{ review.actors }}</dd>
+                </div>
+            </dl>
+        </div>
+    </div>
+
+    <section class="review_content">
+        <h2>내 리뷰</h2>
+        <div class="review_text">
+            {{ review.content|linebreaks }}
+        </div>
+    </section>
+</section>
+{% endblock %}
