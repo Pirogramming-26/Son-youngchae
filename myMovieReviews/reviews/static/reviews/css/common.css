@@ -1,0 +1,274 @@
+:root {
+    --bg: #0f0f10;
+    --surface: #25262c;
+    --border: #18181a;
+
+    --text-primary: #f5f5f6;
+    --text-secondary: #cfd0d2;
+    --text-tertiary: #aeafb2;
+    --text-muted: #91929c;
+
+    --primary: #6588ff;
+    --primary-light: #88c1ff;
+
+    --page-padding: 16px;
+    --header-padding: 20px;
+    --max-width: 1600px;
+}
+
+html {
+    color-scheme: dark;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Pretendard', sans-serif;
+    background-color: var(--bg);
+    color: var(--text-primary);
+    font-size: 15px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+}
+
+/* Header */
+
+.header {
+    border-bottom: 2px solid var(--border);
+}
+
+.header_inner {
+    display: flex;
+    align-items: center;
+    max-width: var(--max-width);
+    height: 66px;
+    margin: 0 auto;
+    padding: 0 var(--header-padding);
+}
+
+.logo {
+    display: inline-flex;
+    align-items: center;
+}
+
+.logo img {
+    width: 90px;
+    height: 34px;
+}
+
+/* Main */
+
+.container {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 24px var(--page-padding) 64px;
+}
+
+.page_title {
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 29px;
+    word-break: keep-all;
+}
+
+/* Review Grid */
+
+.review_grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 16px;
+    row-gap: 32px;
+}
+
+/* Review Card */
+
+.review_card {
+    min-width: 0;
+}
+
+.review_card_link {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.poster_wrap {
+    width: 100%;
+    aspect-ratio: 7 / 10;
+    overflow: hidden;
+    border-radius: 12px;
+    background-color: var(--surface);
+}
+
+.poster {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.25s ease;
+}
+
+.poster_placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+.card_info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.movie_title {
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 18px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.card_bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    line-height: 14px;
+}
+
+.movie_meta {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    font-weight: 300;
+    color: var(--text-tertiary);
+}
+
+.movie_rating {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+    font-weight: 500;
+    color: var(--text-secondary);
+}
+
+.star {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    flex-shrink: 0;
+    font-size: 0;
+    background: url('../images/star.svg') center no-repeat;
+}
+
+.empty_message {
+    grid-column: 1 / -1;
+    padding: 80px 0;
+    text-align: center;
+    color: var(--text-muted);
+}
+
+@media (hover: hover) {
+    .review_card_link {
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.poster {
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.movie_title {
+    transition: color 0.3s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .review_card_link:hover {
+        transform: translateY(-4px);
+    }
+
+    .review_card_link:hover .poster {
+        transform: scale(1.035);
+    }
+
+    .review_card_link:hover .movie_title {
+        color: var(--primary-light);
+    }
+}
+}
+
+/* Tablet */
+
+@media (min-width: 640px) {
+    :root {
+        --page-padding: 20px;
+    }
+
+    .review_grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+/* Desktop */
+
+@media (min-width: 1024px) {
+    :root {
+        --page-padding: 36px;
+        --header-padding: 36px;
+    }
+
+    .review_grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .movie_title {
+        font-size: 17px;
+        line-height: 22px;
+    }
+
+    .card_bottom {
+        font-size: 14px;
+        line-height: 18px;
+    }
+
+    .card_info {
+        gap: 6px;
+    }
+}
+
+/* Entrance Animation */
+
+@keyframes fade_up {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.page_title,
+.director_heading {
+    animation: fade_up 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.review_card {
+    animation: fade_up 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.review_card {
+    animation: fade_up 1.1s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: min(0.8s, calc(0.15s + var(--delay, 0ms)));
+}

@@ -1,0 +1,154 @@
+.review_list > .page_title {
+    margin-bottom: 16px;
+}
+
+/* Search & Filter */
+
+.filter_form {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.search_bar {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: 40px;
+    background-color: var(--surface);
+    border-radius: 999px;
+}
+
+.search_bar::before {
+    content: '';
+    position: absolute;
+    left: 12px;
+    width: 24px;
+    height: 24px;
+    background: url('../images/search.svg') center no-repeat;
+    pointer-events: none;
+}
+
+.search_bar input {
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+    padding: 0 12px 0 42px;
+    background: transparent;
+    border-radius: 999px;
+    font-size: 14px;
+}
+
+.search_bar input::placeholder {
+    color: var(--text-muted);
+}
+
+.search_bar:focus-within {
+    outline: 1px solid var(--primary);
+}
+
+.search_bar input:focus {
+    outline: none;
+}
+
+/* Filter Controls */
+
+.filter_controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.filter_item {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+.filter_item label {
+    font-size: 13px;
+    color: var(--text-muted);
+    white-space: nowrap;
+}
+
+.filter_item select {
+    appearance: none;
+    width: 100%;
+    min-width: 0;
+    height: 36px;
+    padding: 0 28px 0 12px;
+    border-radius: 8px;
+    background-color: var(--surface);
+    background-image: url('../images/caret_down.svg');
+    background-repeat: no-repeat;
+    background-position: right 8px center;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.apply_btn {
+    height: 36px;
+    flex-shrink: 0;
+    padding: 0 16px;
+    border-radius: 8px;
+    background: linear-gradient(
+        120deg,
+        #3c46ff,
+        #6588ff 75%,
+        #88c1ff
+    );
+    font-size: 13px;
+    font-weight: 600;
+    transition: filter 0.2s ease;
+}
+
+.apply_btn:hover {
+    filter: brightness(1.1);
+}
+
+/* Tablet & Desktop */
+
+@media (min-width: 640px) {
+    .filter_form {
+        flex-direction: row;
+        align-items: center;
+    }
+
+    .search_bar {
+        flex: 1;
+        min-width: 0;
+        max-width: 480px;
+    }
+
+    .filter_controls {
+        flex-shrink: 0;
+    }
+
+    .filter_item {
+        flex: initial;
+        gap: 12px;
+        padding-left: 4px;
+    }
+
+    .filter_item select {
+        width: 108px;
+    }
+}
+
+/* Small Mobile */
+
+@media (max-width: 359px) {
+    .filter_controls {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+}
+
+.filter_form {
+    animation: fade_up 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.06s both;
+}

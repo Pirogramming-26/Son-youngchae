@@ -1,0 +1,71 @@
+{% extends 'reviews/base.html' %}
+
+{% block title %}내 영화 기록 | moview{% endblock %}
+
+{% block content %}
+<section class="review_list">
+    <h1 class="page_title">내 영화 기록</h1>
+
+    <form class="filter_form" method="get">
+        <div class="search_bar">
+            <input
+                type="search"
+                name="search"
+                placeholder="영화 제목 입력"
+                aria-label="영화 제목 검색"
+                value="{{ search }}"
+            >
+        </div>
+
+        <div class="filter_controls">
+            <div class="filter_item">
+                <label for="sort">정렬</label>
+
+                <select name="sort" id="sort">
+                    <option value="title"
+                        {% if sort == 'title' %}selected{% endif %}>
+                        제목순
+                    </option>
+
+                    <option value="rating"
+                        {% if sort == 'rating' %}selected{% endif %}>
+                        별점순
+                    </option>
+
+                    <option value="runtime"
+                        {% if sort == 'runtime' %}selected{% endif %}>
+                        러닝타임순
+                    </option>
+                </select>
+            </div>
+
+            <div class="filter_item">
+                <label for="genre">장르</label>
+
+                <select name="genre" id="genre">
+                    <option value="">전체</option>
+
+                    {% for value, label in genre_choices %}
+                        <option value="{{ value }}"
+                            {% if genre == value %}selected{% endif %}>
+                            {{ label }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <button type="submit" class="apply_btn">
+                적용
+            </button>
+        </div>
+    </form>
+
+    <div class="review_grid">
+        {% for review in reviews %}
+            {% include 'reviews/components/review_card.html' %}
+        {% empty %}
+            <p class="empty_message">해당하는 영화가 없습니다.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

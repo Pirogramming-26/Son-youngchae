@@ -1,0 +1,203 @@
+.review_detail {
+    display: flex;
+    flex-direction: column;
+}
+
+.review_detail > .page_title {
+    margin-bottom: 24px;
+}
+
+.detail_overview {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+/* Poster */
+
+.detail_poster {
+    width: 128px;
+    aspect-ratio: 7 / 10;
+    overflow: hidden;
+    border-radius: 12px;
+    background-color: var(--surface);
+    flex-shrink: 0;
+}
+
+.detail_poster img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Movie Info */
+
+.detail_info {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+}
+
+.detail_meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+.detail_rating {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 12px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.detail_rating .star {
+    width: 20px;
+    height: 20px;
+    background-image: url('../images/star_detail.svg');
+}
+
+.movie_credits {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 20px;
+    font-size: 14px;
+}
+
+.credit_item {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+}
+
+.credit_item dt {
+    width: 2em;
+    flex-shrink: 0;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.credit_item dd {
+    min-width: 0;
+    color: var(--text-secondary);
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+}
+
+.credit_item a {
+    color: var(--primary-light);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* Review Content */
+
+.review_content {
+    margin-top: 36px;
+}
+
+.review_content h2 {
+    margin-bottom: 12px;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.review_text {
+    color: var(--text-secondary);
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.review_text p + p {
+    margin-top: 12px;
+}
+
+/* Tablet */
+
+@media (min-width: 640px) {
+    .review_detail {
+        display: grid;
+        grid-template-columns: 220px minmax(0, 1fr);
+        grid-template-rows: auto auto 1fr;
+        column-gap: 28px;
+        row-gap: 16px;
+        align-items: start;
+    }
+
+    .review_detail > .page_title {
+        grid-column: 2;
+        grid-row: 1;
+        margin-bottom: 0;
+        font-size: 28px;
+        line-height: 1.3;
+    }
+
+    .detail_overview {
+        display: contents;
+    }
+
+    .detail_poster {
+        grid-column: 1;
+        grid-row: 1 / 4;
+        width: 100%;
+    }
+
+    .detail_info {
+        grid-column: 2;
+        grid-row: 2;
+    }
+
+    .review_content {
+        grid-column: 2;
+        grid-row: 3;
+        margin-top: 8px;
+        padding-top: 24px;
+        border-top: 1px solid var(--surface);
+    }
+}
+
+/* Desktop */
+
+@media (min-width: 1024px) {
+    .review_detail {
+        grid-template-columns: 300px minmax(0, 1fr);
+        column-gap: 40px;
+        row-gap: 20px;
+        max-width: 1000px;
+        margin: 0 auto;
+    }
+
+    .review_detail > .page_title {
+        font-size: 32px;
+    }
+
+    .detail_meta,
+    .movie_credits {
+        font-size: 15px;
+    }
+
+    .review_text {
+        font-size: 16px;
+    }
+}
+
+.detail_poster {
+    animation: fade_up 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.08s both;
+}
+
+.detail_info {
+    animation: fade_up 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both;
+}
+
+.review_content {
+    animation: fade_up 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.22s both;
+}
