@@ -102,9 +102,11 @@
 
         <div class="action_group">
 
+            {% if user.is_authenticated %}
+
             <form action="{% url 'devtools:delete' devtool.pk %}"
-                  method="POST"
-                  onsubmit="return confirm('개발툴을 삭제할까요? 연결된 아이디어는 유지됩니다.')">
+                method="POST"
+                onsubmit="return confirm('개발툴을 삭제할까요? 연결된 아이디어는 유지됩니다.')">
 
                 {% csrf_token %}
 
@@ -113,6 +115,15 @@
                 </button>
 
             </form>
+
+            {% else %}
+
+            <a href="{% url 'accounts:login' %}?next={{ request.path|urlencode }}"
+            class="btn btn_red">
+                삭제
+            </a>
+
+            {% endif %}
 
             <a href="{% url 'devtools:update' devtool.pk %}"
                class="btn btn_yellow">
