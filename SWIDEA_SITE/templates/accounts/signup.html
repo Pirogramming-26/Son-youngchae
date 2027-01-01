@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+
+{% block title %}회원가입 | SWIDEA{% endblock %}
+
+{% block content %}
+
+<section class="auth_section">
+
+    <div class="auth_card">
+
+        <div class="auth_header">
+            <span class="auth_badge signup_badge">HELLO!</span>
+            <h1>회원가입</h1>
+            <p>나만의 아이디어 보드를 만들어보세요.</p>
+        </div>
+
+        <form method="POST" class="auth_form">
+            {% csrf_token %}
+
+            {{ form.non_field_errors }}
+
+            <div class="form_group">
+                <label for="{{ form.username.id_for_label }}">
+                    아이디
+                </label>
+                {{ form.username }}
+                {{ form.username.errors }}
+            </div>
+
+            <div class="form_group">
+                <label for="{{ form.nickname.id_for_label }}">
+                    닉네임
+                </label>
+                {{ form.nickname }}
+                {{ form.nickname.errors }}
+            </div>
+
+            <div class="form_group">
+                <label for="{{ form.password1.id_for_label }}">
+                    비밀번호
+                </label>
+                {{ form.password1 }}
+                {{ form.password1.errors }}
+
+                <p class="form_help">
+                    8자 이상으로 입력해주세요.
+                </p>
+            </div>
+
+            <div class="form_group">
+                <label for="{{ form.password2.id_for_label }}">
+                    비밀번호 확인
+                </label>
+                {{ form.password2 }}
+                {{ form.password2.errors }}
+            </div>
+
+            <button type="submit" class="btn btn_yellow">
+                회원가입
+            </button>
+
+        </form>
+
+        <div class="auth_bottom">
+            이미 계정이 있으신가요?
+            <a href="{% url 'accounts:login' %}">
+                로그인
+            </a>
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

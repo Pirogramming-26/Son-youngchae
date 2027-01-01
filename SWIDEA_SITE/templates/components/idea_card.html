@@ -1,0 +1,96 @@
+<article class="idea_card" data-idea-id="{{ idea.pk }}">
+
+    <div class="card_thumbnail">
+
+        <a href="{% url 'ideas:detail' idea.pk %}">
+            {% if idea.image %}
+                <img
+                    src="{{ idea.image.url }}"
+                    alt="{{ idea.title }}"
+                    loading="lazy"
+                >
+            {% else %}
+                <div class="thumbnail_empty">✦</div>
+            {% endif %}
+        </a>
+
+        <button
+            type="button"
+            class="star_btn {% if idea.is_starred %}active{% endif %}"
+            data-url="{% url 'ideas:toggle_star' idea.pk %}"
+            aria-label="찜하기"
+            aria-pressed="{{ idea.is_starred|yesno:'true,false' }}"
+        >
+            <svg width="24" height="24" viewBox="0 0 24 24"
+                 stroke="currentColor" stroke-width="2"
+                 stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2 15.1 8.3 22 9.3 17 14.2
+                         18.2 21 12 17.8 5.8 21 7 14.2
+                         2 9.3 8.9 8.3Z"/>
+            </svg>
+        </button>
+
+    </div>
+
+    <div class="card_body">
+
+        <div class="card_meta">
+            {% if idea.devtool %}
+                <a href="{% url 'devtools:detail' idea.devtool.pk %}"
+                   class="tool_tag">
+                    {{ idea.devtool.name }}
+                </a>
+            {% else %}
+                <span class="tool_tag">미지정</span>
+            {% endif %}
+
+            <span class="card_star">
+                ★ <span class="star_count">{{ idea.star_count }}</span>
+            </span>
+        </div>
+
+        <a href="{% url 'ideas:detail' idea.pk %}" class="card_title">
+            {{ idea.title }}
+        </a>
+
+        <p class="card_description">
+            {{ idea.content }}
+        </p>
+
+        <div class="card_bottom">
+
+            <span class="interest_label">관심도</span>
+
+            <div class="interest_control">
+
+                <button
+                    type="button"
+                    class="interest_btn"
+                    data-url="{% url 'ideas:interest' idea.pk %}"
+                    data-action="decrease"
+                    aria-label="관심도 감소"
+                >
+                    −
+                </button>
+
+                <span class="interest_value">
+                    {{ idea.interest }}
+                </span>
+
+                <button
+                    type="button"
+                    class="interest_btn"
+                    data-url="{% url 'ideas:interest' idea.pk %}"
+                    data-action="increase"
+                    aria-label="관심도 증가"
+                >
+                    +
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</article>

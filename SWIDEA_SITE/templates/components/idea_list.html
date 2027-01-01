@@ -1,0 +1,42 @@
+<div class="list_info">
+    <span>전체 <strong>{{ total_count }}</strong>개</span>
+</div>
+
+{% if ideas %}
+
+<div class="idea_grid">
+    {% for idea in ideas %}
+        {% include 'components/idea_card.html' %}
+    {% endfor %}
+</div>
+
+{% include 'components/pagination.html' %}
+
+{% else %}
+
+<div class="empty_view">
+
+    <div class="empty_icon">
+        ✦
+    </div>
+
+    {% if query %}
+        <h2>검색 결과가 없어요.</h2>
+        <p>다른 키워드로 검색해 보세요.</p>
+
+    {% elif tab == 'starred' %}
+        <h2>아직 찜한 아이디어가 없어요.</h2>
+        <p>마음에 드는 아이디어의 별을 눌러보세요.</p>
+
+    {% else %}
+        <h2>아직 아이디어가 없어요.</h2>
+        <p>첫 번째 아이디어를 등록해 보세요!</p>
+
+        <a href="{% url 'ideas:create' %}" class="btn btn_yellow">
+            + 아이디어 등록
+        </a>
+    {% endif %}
+
+</div>
+
+{% endif %}
