@@ -1,4 +1,5 @@
 {% extends 'base.html' %}
+{% load static %}
 
 {% block title %}
     아이디어 {% if idea %}수정{% else %}등록{% endif %} | SWIDEA
@@ -13,7 +14,9 @@
 
             <h1>
                 아이디어 {% if idea %}수정{% else %}등록{% endif %}
-                <span class="title_spark">✦</span>
+                <img src="{% static 'images/sparkle.svg' %}"
+                class="title_spark"
+                alt="">
             </h1>
 
             <p>떠오른 아이디어를 잊기 전에 기록해 보세요.</p>
@@ -86,10 +89,23 @@
             <div class="form_group">
 
                 <label for="{{ form.devtool.id_for_label }}">
-                    개발툴
+                    예상 개발툴
                 </label>
 
+                <div class="select_wrap">
                 {{ form.devtool }}
+
+                    <svg width="20" height="20"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="m6 9 6 6 6-6"/>
+                    </svg>
+                </div>
+
                 {{ form.devtool.errors }}
 
                 <a href="{% url 'devtools:create' %}"
@@ -102,7 +118,7 @@
             <div class="form_group">
 
                 <label for="{{ form.interest.id_for_label }}">
-                    관심도
+                    아이디어 관심도
                 </label>
 
                 {{ form.interest }}

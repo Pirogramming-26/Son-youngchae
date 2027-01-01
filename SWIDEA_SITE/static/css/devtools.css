@@ -1,0 +1,366 @@
+/* 개발툴 목록 */
+
+.devtool_list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+
+.devtool_item {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+
+    padding: 24px 28px;
+
+    background-color: var(--white);
+    border: var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+
+    transition:
+        transform var(--transition),
+        box-shadow var(--transition);
+}
+
+
+.devtool_item:hover {
+    transform: translate(-3px, -3px);
+    box-shadow: 6px 6px 0 var(--black);
+}
+
+
+.devtool_icon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+
+    width: 68px;
+    height: 68px;
+
+    background-color: var(--purple);
+    border: var(--border);
+    border-radius: 16px;
+
+    font-size: 30px;
+    font-weight: 900;
+}
+
+
+.devtool_item:nth-child(4n + 2) .devtool_icon {
+    background-color: var(--mint);
+}
+
+
+.devtool_item:nth-child(4n + 3) .devtool_icon {
+    background-color: var(--pink);
+}
+
+
+.devtool_item:nth-child(4n + 4) .devtool_icon {
+    background-color: var(--yellow);
+}
+
+
+.devtool_item_info {
+    flex: 1;
+    min-width: 0;
+}
+
+
+.devtool_item_header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+
+    margin-bottom: 6px;
+}
+
+
+.devtool_item_header h2 {
+    font-size: 22px;
+    font-weight: 800;
+}
+
+
+.devtool_kind {
+    display: inline-block;
+    width: fit-content;
+    padding: 4px 10px;
+
+    border: 1.5px solid var(--black);
+    border-radius: 100px;
+    background-color: var(--gray-100);
+
+    font-size: 13px;
+    font-weight: 700;
+}
+
+
+.devtool_item_info p {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+
+    font-size: 15px;
+    color: var(--gray-700);
+}
+
+
+.devtool_item > svg {
+    transition: transform var(--transition);
+}
+
+
+.devtool_item:hover > svg {
+    transform: translateX(4px);
+}
+
+
+/* 개발툴 상세 */
+
+.devtool_detail {
+    padding: 40px;
+
+    border: var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    background-color: #f5f0ff;
+}
+
+
+.devtool_detail_header {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+
+.devtool_detail_header .devtool_icon {
+    width: 90px;
+    height: 90px;
+
+    box-shadow: var(--shadow-sm);
+
+    font-size: 40px;
+    transform: rotate(-5deg);
+}
+
+
+.devtool_detail_header .devtool_kind {
+    margin-bottom: 8px;
+    background-color: var(--white);
+}
+
+
+.devtool_detail_header h1 {
+    font-size: 36px;
+    font-weight: 900;
+    line-height: 1.25;
+}
+
+
+.devtool_description {
+    margin-top: 28px;
+    padding-top: 24px;
+
+    border-top: 2px dashed var(--black);
+
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+
+/* 연결된 아이디어 */
+
+.related_section {
+    margin-top: 48px;
+}
+
+
+.related_section > h2 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    margin-bottom: 20px;
+
+    font-size: 24px;
+    font-weight: 800;
+}
+
+
+.related_section > h2 span {
+    display: grid;
+    place-items: center;
+
+    min-width: 32px;
+    height: 32px;
+    padding: 0 8px;
+
+    background-color: var(--yellow);
+    border: 2px solid var(--black);
+    border-radius: 100px;
+
+    font-size: 15px;
+}
+
+
+.related_list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+
+.related_item {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+
+    padding: 16px 20px;
+
+    background-color: var(--white);
+    border: 2px solid var(--black);
+    border-radius: var(--radius-md);
+
+    transition:
+        background-color var(--transition),
+        transform var(--transition);
+}
+
+
+.related_item:hover {
+    background-color: #fff5d6;
+    transform: translateX(4px);
+}
+
+
+.related_item img {
+    flex-shrink: 0;
+
+    width: 76px;
+    height: 60px;
+
+    object-fit: cover;
+
+    border: 2px solid var(--black);
+    border-radius: var(--radius-sm);
+}
+
+
+.related_info {
+    flex: 1;
+    min-width: 0;
+}
+
+
+.related_info h3 {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    font-size: 18px;
+    font-weight: 800;
+}
+
+
+.related_info p {
+    margin-top: 4px;
+
+    font-size: 14px;
+    color: var(--gray-500);
+}
+
+
+.related_empty {
+    padding: 48px 20px;
+
+    background-color: var(--gray-100);
+    border: 2px dashed var(--black);
+    border-radius: var(--radius-md);
+
+    text-align: center;
+    color: var(--gray-700);
+}
+
+
+/* 반응형 */
+
+@media (max-width: 767px) {
+    .devtool_item {
+        padding: 18px 16px;
+        gap: 14px;
+    }
+
+    .devtool_icon {
+        width: 48px;
+        height: 48px;
+
+        font-size: 24px;
+        border-radius: 12px;
+    }
+
+    .devtool_item_header {
+        gap: 6px;
+    }
+
+    .devtool_item_header h2 {
+        font-size: 18px;
+    }
+
+    .devtool_kind {
+        padding: 3px 8px;
+        font-size: 12px;
+    }
+
+    .devtool_item_info p {
+        font-size: 14px;
+    }
+
+    .devtool_item > svg {
+        width: 18px;
+    }
+
+    .devtool_detail {
+        padding: 24px 20px;
+    }
+
+    .devtool_detail_header {
+        gap: 16px;
+    }
+
+    .devtool_detail_header .devtool_icon {
+        width: 64px;
+        height: 64px;
+        font-size: 30px;
+    }
+
+    .devtool_detail_header h1 {
+        font-size: 26px;
+    }
+
+    .devtool_description {
+        font-size: 16px;
+    }
+
+    .related_section > h2 {
+        font-size: 19px;
+    }
+
+    .related_item {
+        padding: 14px;
+        gap: 12px;
+    }
+
+    .related_item img {
+        width: 56px;
+        height: 48px;
+    }
+
+    .related_info h3 {
+        font-size: 16px;
+    }
+}

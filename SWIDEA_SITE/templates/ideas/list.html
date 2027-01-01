@@ -1,4 +1,5 @@
 {% extends 'base.html' %}
+{% load static %}
 
 {% block title %}아이디어 | SWIDEA{% endblock %}
 
@@ -10,7 +11,9 @@
         <div class="page_title">
             <h1>
                 아이디어 보드
-                <span class="title_spark">✦</span>
+                <img src="{% static 'images/sparkle.svg' %}"
+                class="title_spark"
+                alt="">
             </h1>
             <p>나의 아이디어를 잊지 말고 기록해보세요.</p>
         </div>

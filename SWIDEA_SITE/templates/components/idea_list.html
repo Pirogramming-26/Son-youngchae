@@ -1,3 +1,5 @@
+{% load static %}
+
 <div class="list_info">
     <span>전체 <strong>{{ total_count }}</strong>개</span>
 </div>
@@ -17,7 +19,10 @@
 <div class="empty_view">
 
     <div class="empty_icon">
-        ✦
+        <img src="{% static 'images/sparkle-dark.svg' %}"
+            width="36"
+            height="36"
+            alt="">
     </div>
 
     {% if query %}

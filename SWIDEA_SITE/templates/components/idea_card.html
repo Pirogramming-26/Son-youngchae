@@ -1,4 +1,6 @@
-<article class="idea_card" data-idea-id="{{ idea.pk }}">
+{% load static %}
+
+<article class="idea_card" data-idea-id="{{ idea.pk }}" style="--index: {{ forloop.counter0 }};">
 
     <div class="card_thumbnail">
 
@@ -10,7 +12,12 @@
                     loading="lazy"
                 >
             {% else %}
-                <div class="thumbnail_empty">✦</div>
+                <div class="thumbnail_empty">
+                    <img src="{% static 'images/sparkle-dark.svg' %}"
+                        width="48"
+                        height="48"
+                        alt="">
+                </div>
             {% endif %}
         </a>
 
@@ -21,13 +28,7 @@
             aria-label="찜하기"
             aria-pressed="{{ idea.is_starred|yesno:'true,false' }}"
         >
-            <svg width="24" height="24" viewBox="0 0 24 24"
-                 stroke="currentColor" stroke-width="2"
-                 stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 2 15.1 8.3 22 9.3 17 14.2
-                         18.2 21 12 17.8 5.8 21 7 14.2
-                         2 9.3 8.9 8.3Z"/>
-            </svg>
+            <span class="star_icon"></span>
         </button>
 
     </div>

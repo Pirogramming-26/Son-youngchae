@@ -1,4 +1,5 @@
 {% extends 'base.html' %}
+{% load static %}
 
 {% block title %}
     개발툴 {% if devtool %}수정{% else %}등록{% endif %} | SWIDEA
@@ -14,7 +15,9 @@
 
             <h1>
                 개발툴 {% if devtool %}수정{% else %}등록{% endif %}
-                <span class="title_spark">✦</span>
+                <img src="{% static 'images/sparkle.svg' %}"
+                class="title_spark"
+                alt="">
             </h1>
 
             <p>프로젝트에 사용할 개발툴 정보를 입력해주세요.</p>
