@@ -1,0 +1,51 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}SWIDEA{% endblock %}</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+
+    <link rel="stylesheet" href="{% static 'css/reset.css' %}">
+    <link rel="stylesheet" href="{% static 'css/common.css' %}">
+    <link rel="stylesheet" href="{% static 'css/ideas.css' %}">
+    <link rel="stylesheet" href="{% static 'css/accounts.css' %}">
+    <link rel="stylesheet" href="{% static 'css/devtools.css' %}">
+    <link rel="stylesheet" href="{% static 'css/responsive.css' %}">
+
+    <script src="{% static 'js/ideas.js' %}" defer></script>
+    <script src="{% static 'js/search.js' %}" defer></script>
+
+    <link rel="icon" type="image/svg+xml"
+    href="{% static 'images/favicon.svg' %}">
+</head>
+
+<body>
+    <div class="page_wrap">
+
+        {% include 'components/navbar.html' %}
+
+        <main class="main_content">
+            {% block content %}
+            {% endblock %}
+        </main>
+
+        <footer class="footer">
+            <span>© 2027 SWIDEA</span>
+            <span>Made for Pirograming ✦</span>
+        </footer>
+
+    </div>
+
+    <div hidden>
+        {% csrf_token %}
+    </div>
+
+    {% block script %}
+    {% endblock %}
+</body>
+</html>

@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+
+{% block title %}마이페이지 | SWIDEA{% endblock %}
+
+{% block content %}
+
+<section class="mypage_section" data-tab="{{ tab }}">
+
+    <div class="profile_card">
+
+        <div class="profile_avatar">
+            {{ user.nickname|default:user.username|first }}
+        </div>
+
+        <div class="profile_info">
+
+            <h1>{{ user.nickname|default:user.username }}</h1>
+
+            <p>@{{ user.username }}</p>
+
+            <span>
+                {{ user.date_joined|date:"Y.m.d" }} 가입
+            </span>
+
+        </div>
+
+        <a href="{% url 'ideas:create' %}"
+           class="btn btn_yellow">
+            + 아이디어 등록
+        </a>
+
+    </div>
+
+    <div class="mypage_tabs">
+
+        <a href="?tab=created"
+           class="mypage_tab {% if tab == 'created' %}active{% endif %}">
+
+            내가 등록한 아이디어
+            <span>{{ created_count }}</span>
+
+        </a>
+
+        <a href="?tab=starred"
+           class="mypage_tab {% if tab == 'starred' %}active{% endif %}">
+
+            찜한 아이디어
+            <span id="starred_count">{{ starred_count }}</span>
+
+        </a>
+
+    </div>
+
+    <div class="mypage_list">
+        {% include 'components/idea_list.html' %}
+    </div>
+
+</section>
+
+{% endblock %}

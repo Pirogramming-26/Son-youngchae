@@ -1,0 +1,189 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+    아이디어 {% if idea %}수정{% else %}등록{% endif %} | SWIDEA
+{% endblock %}
+
+{% block content %}
+
+<section class="editor_section">
+
+    <div class="page_header">
+        <div class="page_title">
+
+            <h1>
+                아이디어 {% if idea %}수정{% else %}등록{% endif %}
+                <img src="{% static 'images/sparkle.svg' %}"
+                class="title_spark"
+                alt="">
+            </h1>
+
+            <p>떠오른 아이디어를 잊기 전에 기록해 보세요.</p>
+
+        </div>
+    </div>
+
+    <form method="POST"
+          enctype="multipart/form-data"
+          class="editor_form">
+
+        {% csrf_token %}
+
+        {{ form.non_field_errors }}
+
+        <div class="form_group">
+
+            <label for="{{ form.title.id_for_label }}">
+                아이디어 제목
+            </label>
+
+            {{ form.title }}
+            {{ form.title.errors }}
+
+        </div>
+
+        <div class="form_group">
+
+            <label for="{{ form.image.id_for_label }}">
+                대표 이미지
+            </label>
+
+            {% if idea.image %}
+                <img
+                    src="{{ idea.image.url }}"
+                    alt="기존 대표 이미지"
+                    id="image_preview"
+                    class="image_preview"
+                >
+            {% else %}
+                <img
+                    id="image_preview"
+                    class="image_preview"
+                    alt="이미지 미리보기"
+                    hidden
+                >
+            {% endif %}
+
+            <div class="image_upload">
+                {{ form.image }}
+            </div>
+
+            {{ form.image.errors }}
+
+        </div>
+
+        <div class="form_group">
+
+            <label for="{{ form.content.id_for_label }}">
+                아이디어 설명
+            </label>
+
+            {{ form.content }}
+            {{ form.content.errors }}
+
+        </div>
+
+        <div class="form_row">
+
+            <div class="form_group">
+
+                <label for="{{ form.devtool.id_for_label }}">
+                    예상 개발툴
+                </label>
+
+                <div class="select_wrap">
+                {{ form.devtool }}
+
+                    <svg width="20" height="20"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="m6 9 6 6 6-6"/>
+                    </svg>
+                </div>
+
+                {{ form.devtool.errors }}
+
+                <a href="{% url 'devtools:create' %}"
+                   class="form_text_link">
+                    + 새로운 개발툴 등록하기
+                </a>
+
+            </div>
+
+            <div class="form_group">
+
+                <label for="{{ form.interest.id_for_label }}">
+                    아이디어 관심도
+                </label>
+
+                {{ form.interest }}
+                {{ form.interest.errors }}
+
+            </div>
+
+        </div>
+
+        <div class="form_actions">
+
+            {% if idea %}
+                <a href="{% url 'ideas:detail' idea.pk %}"
+                   class="btn btn_white">
+                    취소
+                </a>
+            {% else %}
+                <a href="{% url 'ideas:list' %}"
+                   class="btn btn_white">
+                    취소
+                </a>
+            {% endif %}
+
+            <button type="submit" class="btn btn_yellow">
+                {% if idea %}수정 완료{% else %}등록하기{% endif %}
+            </button>
+
+        </div>
+
+    </form>
+
+</section>
+
+{% endblock %}
+
+
+{% block script %}
+
+<script>
+    const imageInput = document.querySelector('#id_image');
+    const imagePreview = document.querySelector('#image_preview');
+
+    const originalImage = imagePreview.getAttribute('src');
+
+    let previewUrl;
+
+    imageInput.addEventListener('change', () => {
+        const file = imageInput.files[0];
+
+        if (previewUrl) {
+            URL.revokeObjectURL(previewUrl);
+        }
+
+        if (file) {
+            previewUrl = URL.createObjectURL(file);
+
+            imagePreview.src = previewUrl;
+            imagePreview.hidden = false;
+        } else if (originalImage) {
+            imagePreview.src = originalImage;
+            imagePreview.hidden = false;
+        } else {
+            imagePreview.hidden = true;
+        }
+    });
+</script>
+
+{% endblock %}

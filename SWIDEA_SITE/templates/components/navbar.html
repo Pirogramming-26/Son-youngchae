@@ -1,0 +1,62 @@
+{% load static %}
+
+<header class="navbar">
+
+    <a href="{% url 'ideas:list' %}" class="logo">
+        <img src="{% static 'images/logo.svg' %}" alt="SWIDEA">
+    </a>
+
+    <nav class="nav_menu">
+        <a href="{% url 'ideas:list' %}"
+           class="nav_link {% if request.resolver_match.namespace == 'ideas' and request.resolver_match.url_name != 'mypage' %}active{% endif %}">
+            아이디어
+        </a>
+
+        <a href="{% url 'devtools:list' %}"
+           class="nav_link {% if request.resolver_match.namespace == 'devtools' %}active{% endif %}">
+            개발툴
+        </a>
+
+        {% if user.is_authenticated %}
+        <a href="{% url 'ideas:mypage' %}"
+           class="nav_link {% if request.resolver_match.url_name == 'mypage' %}active{% endif %}">
+            마이페이지
+        </a>
+        {% endif %}
+    </nav>
+
+    <div class="nav_account">
+
+        {% if user.is_authenticated %}
+
+        <a href="{% url 'ideas:mypage' %}" class="user_profile">
+            <span class="user_avatar">
+                {{ user.nickname|default:user.username|first }}
+            </span>
+            <span class="user_name">
+                {{ user.nickname|default:user.username }}
+            </span>
+        </a>
+
+        <form action="{% url 'accounts:logout' %}" method="POST">
+            {% csrf_token %}
+            <button type="submit" class="btn btn_white btn_small">
+                로그아웃
+            </button>
+        </form>
+
+        {% else %}
+
+        <a href="{% url 'accounts:login' %}" class="nav_link">
+            로그인
+        </a>
+
+        <a href="{% url 'accounts:signup' %}" class="btn btn_yellow btn_small">
+            회원가입
+        </a>
+
+        {% endif %}
+
+    </div>
+
+</header>

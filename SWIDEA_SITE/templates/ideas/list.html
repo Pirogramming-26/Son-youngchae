@@ -1,0 +1,97 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}아이디어 | SWIDEA{% endblock %}
+
+{% block content %}
+
+<section class="idea_section">
+
+    <div class="page_header">
+        <div class="page_title">
+            <h1>
+                아이디어 보드
+                <img src="{% static 'images/sparkle.svg' %}"
+                class="title_spark"
+                alt="">
+            </h1>
+            <p>나의 아이디어를 잊지 말고 기록해보세요.</p>
+        </div>
+
+        <a href="{% url 'ideas:create' %}" class="btn btn_yellow">
+            <svg width="20" height="20" viewBox="0 0 24 24"
+                 fill="none" stroke="currentColor"
+                 stroke-width="2.5" stroke-linecap="round">
+                <path d="M12 5v14M5 12h14"/>
+            </svg>
+            아이디어 등록
+        </a>
+    </div>
+
+    <form id="search_form" class="search_form" method="GET">
+
+        <div class="search_box">
+            <svg width="22" height="22" viewBox="0 0 24 24"
+                 fill="none" stroke="currentColor"
+                 stroke-width="2.5" stroke-linecap="round">
+                <circle cx="11" cy="11" r="7"/>
+                <path d="m16 16 5 5"/>
+            </svg>
+
+            <input
+                type="search"
+                name="q"
+                id="search_input"
+                placeholder="아이디어, 개발툴 검색"
+                value="{{ query }}"
+                aria-label="아이디어 검색"
+            >
+        </div>
+
+        <div class="sort_box">
+            <select name="sort" id="sort_select" aria-label="정렬 기준">
+
+                <option value="latest"
+                    {% if sort == 'latest' %}selected{% endif %}>
+                    최신순
+                </option>
+
+                <option value="oldest"
+                    {% if sort == 'oldest' %}selected{% endif %}>
+                    등록순
+                </option>
+
+                <option value="name"
+                    {% if sort == 'name' %}selected{% endif %}>
+                    이름순
+                </option>
+
+                <option value="stars"
+                    {% if sort == 'stars' %}selected{% endif %}>
+                    찜 많은 순
+                </option>
+
+                <option value="interest"
+                    {% if sort == 'interest' %}selected{% endif %}>
+                    관심도순
+                </option>
+
+            </select>
+
+            <svg width="18" height="18" viewBox="0 0 24 24"
+                 fill="none" stroke="currentColor"
+                 stroke-width="2.5" stroke-linecap="round"
+                 stroke-linejoin="round">
+                <path d="m6 9 6 6 6-6"/>
+            </svg>
+        </div>
+
+    </form>
+
+    <div id="idea_list">
+        {% include 'components/idea_list.html' %}
+    </div>
+
+</section>
+
+{% endblock %}

@@ -1,1 +1,22 @@
+# VS Code
 .vscode/
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Virtual Environment
+venv/
+.venv/
+
+# Django
+db.sqlite3
+db.sqlite3-journal
+media/
+staticfiles/
+
+# Environment Variables
+.env
+
+# macOS
+.DS_Store

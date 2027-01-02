@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+    개발툴 {% if devtool %}수정{% else %}등록{% endif %} | SWIDEA
+{% endblock %}
+
+{% block content %}
+
+<section class="editor_section">
+
+    <div class="page_header">
+
+        <div class="page_title">
+
+            <h1>
+                개발툴 {% if devtool %}수정{% else %}등록{% endif %}
+                <img src="{% static 'images/sparkle.svg' %}"
+                class="title_spark"
+                alt="">
+            </h1>
+
+            <p>프로젝트에 사용할 개발툴 정보를 입력해주세요.</p>
+
+        </div>
+
+    </div>
+
+    <form method="POST" class="editor_form">
+
+        {% csrf_token %}
+
+        {{ form.non_field_errors }}
+
+        {% for field in form %}
+
+        <div class="form_group">
+
+            <label for="{{ field.id_for_label }}">
+                {{ field.label }}
+            </label>
+
+            {{ field }}
+            {{ field.errors }}
+
+        </div>
+
+        {% endfor %}
+
+        <div class="form_actions">
+
+            {% if devtool %}
+
+                <a href="{% url 'devtools:detail' devtool.pk %}"
+                   class="btn btn_white">
+                    취소
+                </a>
+
+            {% else %}
+
+                <a href="{% url 'devtools:list' %}"
+                   class="btn btn_white">
+                    취소
+                </a>
+
+            {% endif %}
+
+            <button type="submit" class="btn btn_yellow">
+                {% if devtool %}수정 완료{% else %}등록하기{% endif %}
+            </button>
+
+        </div>
+
+    </form>
+
+</section>
+
+{% endblock %}
